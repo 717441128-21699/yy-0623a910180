@@ -1,0 +1,189 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.swiperWrap {
+  flex: 1;
+  position: relative;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.pageIndicator {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 20rpx);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 8rpx 24rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  z-index: 10;
+}
+
+.pageImage {
+  width: 100%;
+  height: 100%;
+}
+
+.pageMarkers {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 80rpx);
+  left: $spacing-lg;
+  right: $spacing-lg;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  z-index: 10;
+}
+
+.marker {
+  padding: 6rpx 16rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  backdrop-filter: blur(10rpx);
+}
+
+.markerWarn {
+  background: rgba(255, 125, 0, 0.9);
+  color: #fff;
+}
+
+.markerConfirm {
+  background: rgba(107, 92, 224, 0.9);
+  color: #fff;
+}
+
+.confirmNote {
+  position: absolute;
+  bottom: 240rpx;
+  left: $spacing-lg;
+  right: $spacing-lg;
+  background: rgba(107, 92, 224, 0.95);
+  color: #fff;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  line-height: 1.6;
+  z-index: 10;
+}
+
+.actionPanel {
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  border-top-left-radius: $radius-xl;
+  border-top-right-radius: $radius-xl;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: $spacing-lg;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: 6rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+}
+
+.tabActive {
+  background: $color-bg-card;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  box-shadow: $shadow-card;
+}
+
+.panelContent {
+  min-height: 280rpx;
+}
+
+.tagTitle {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+}
+
+.commentInput {
+  margin-top: $spacing-lg;
+  min-height: 120rpx;
+  padding: $spacing-md;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: 1.6;
+}
+
+.actionRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.btn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+.btnReject {
+  background: linear-gradient(135deg, $color-error, #FF7875);
+  color: $color-text-white;
+  box-shadow: 0 4rpx 16rpx rgba(245, 63, 63, 0.3);
+}
+
+.btnApprove {
+  background: linear-gradient(135deg, $color-success, #23C343);
+  color: $color-text-white;
+  box-shadow: 0 4rpx 16rpx rgba(0, 180, 42, 0.3);
+}
+
+.btnRejectDisabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.finishBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-md;
+  box-shadow: 0 4rpx 16rpx rgba($color-primary, 0.3);
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}

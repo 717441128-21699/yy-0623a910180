@@ -1,0 +1,196 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg $page-padding calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, rgba($color-error, 0.1), rgba($color-warning, 0.1));
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  border: 2rpx solid rgba($color-error, 0.2);
+}
+
+.summaryTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.summaryWork {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $spacing-xs;
+}
+
+.summaryStats {
+  display: flex;
+  gap: $spacing-xl;
+  margin-top: $spacing-lg;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNum {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-error;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}
+
+.repairList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.repairItem {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.repairHeader {
+  display: flex;
+  padding: $spacing-lg;
+  gap: $spacing-lg;
+}
+
+.imageWrap {
+  width: 180rpx;
+  height: 240rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.pageNum {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  background: rgba(245, 63, 63, 0.9);
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.problemInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.problemTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-sm;
+}
+
+.problemTag {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  background: rgba($color-error, 0.1);
+  color: $color-error;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.problemComment {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.editorInfo {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-sm;
+}
+
+.repairAction {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.uploadBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, $color-warning, $color-accent-light);
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+.uploaded {
+  background: linear-gradient(135deg, $color-success, #23C343);
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.progressText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.submitBtn {
+  @include button-reset;
+  min-width: 240rpx;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  padding: 0 $spacing-xl;
+  box-shadow: 0 4rpx 16rpx rgba($color-primary, 0.3);
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}

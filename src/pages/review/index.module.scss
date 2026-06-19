@@ -1,0 +1,103 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + 100rpx);
+  background: $color-bg-page;
+}
+
+.headerCard {
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  color: $color-text-white;
+}
+
+.headerTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  opacity: 0.9;
+}
+
+.headerStats {
+  display: flex;
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+}
+
+.statItem {
+  flex: 1;
+}
+
+.statBig {
+  font-size: 64rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+.statSmall {
+  font-size: $font-size-sm;
+  opacity: 0.8;
+  margin-top: $spacing-xs;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.quickAction {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.quickActionLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.quickActionIcon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, rgba($color-primary, 0.1), rgba($color-primary-light, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+.quickActionText {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.quickActionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.quickActionDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.arrow {
+  color: $color-text-tertiary;
+  font-size: $font-size-lg;
+}
